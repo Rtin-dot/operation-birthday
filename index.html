@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b0e" />
+  <meta name="description" content="A classified investigation. Access restricted." />
+  <title>FIA // Case 114-192</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FIA home"><span class="brand-mark">F</span><span>FEDERAL <b>INTELLIGENCE</b><small>DIRECTORATE // FIELD OPERATIONS</small></span></a>
+    <div class="top-status"><span class="pulse"></span> SECURE CHANNEL <i></i> <span id="clock">00:00:00 UTC</span></div>
+  </header>
+
+  <main id="app">
+    <section id="access-screen" class="screen access-screen">
+      <div class="access-grid">
+        <div class="access-copy">
+          <div class="eyebrow"><span class="red-dot"></span> UNAUTHORIZED ACCESS IS A FEDERAL OFFENSE</div>
+          <p class="classification">TOP SECRET <span>//</span> EYES ONLY</p>
+          <h1>THE TRUTH<br><em>IS BURIED.</em></h1>
+          <p class="lead">An incident has been reported. The official account is incomplete. Your clearance has been approved for one purpose: find out what happened.</p>
+          <div class="case-stamp"><span>ACTIVE CASE</span><strong>114-192</strong><small>PRIORITY: ABSOLUTE</small></div>
+        </div>
+        <form id="access-form" class="access-panel">
+          <div class="panel-head"><span>SECURE TERMINAL / 01</span><span class="live">● LIVE</span></div>
+          <div class="seal">F<span>IA</span></div>
+          <h2>IDENTITY VERIFICATION</h2>
+          <p class="muted">This terminal is restricted to the assigned investigator.</p>
+          <label for="agent">AGENT DESIGNATION</label>
+          <input id="agent" autocomplete="off" spellcheck="false" value="SHAHRAD" required />
+          <label for="passcode">ACCESS PHRASE</label>
+          <input id="passcode" type="password" autocomplete="off" placeholder="Enter assigned phrase" required />
+          <button class="primary-btn" type="submit">AUTHENTICATE <span>↗</span></button>
+          <p id="login-error" class="error" aria-live="polite"></p>
+          <div class="panel-foot"><span>ENCRYPTION: AES-256</span><span>SESSION: UNREGISTERED</span></div>
+        </form>
+      </div>
+      <div class="access-bottom"><span>FIA // INTERNAL NETWORK</span><span>IF YOU ARE READING THIS, YOU ARE ALREADY INVOLVED.</span><span>EST. 19██</span></div>
+    </section>
+
+    <section id="terminal-screen" class="screen hidden">
+      <div class="terminal-layout">
+        <aside class="sidebar">
+          <div class="agent-card"><div class="avatar">S</div><div><small>ASSIGNED INVESTIGATOR</small><strong id="agent-name">SHAHRAD</strong><span class="clearance">LEVEL 04 CLEARANCE</span></div></div>
+          <div class="side-label">CASE NAVIGATION</div>
+          <nav id="chapter-nav">
+            <button class="nav-item active" data-chapter="0"><span>01</span> INITIAL BRIEFING <b>●</b></button>
+            <button class="nav-item locked" data-chapter="1" disabled><span>02</span> CRIME SCENE <b>▣</b></button>
+            <button class="nav-item locked" data-chapter="2" disabled><span>03</span> THE PURSUIT <b>▣</b></button>
+            <button class="nav-item locked" data-chapter="3" disabled><span>04</span> INTERROGATION <b>▣</b></button>
+            <button class="nav-item locked" data-chapter="4" disabled><span>05</span> FINAL REPORT <b>▣</b></button>
+          </nav>
+          <div class="sidebar-bottom"><div class="progress-label"><span>INVESTIGATION</span><b id="progress-value">20%</b></div><div class="progress-track"><i id="progress-bar"></i></div><small>ALL ACTIVITY IS BEING RECORDED</small></div>
+        </aside>
+
+        <div class="main-column">
+          <div class="terminal-topline"><span>CASE FILE <b>114-192</b></span><span>LOCATION: RESTRICTED</span><span class="redacted-status">● CLASSIFIED</span></div>
+          <div id="chapter-content" class="chapter-content"></div>
+          <footer class="terminal-footer"><span>FEDERAL INTELLIGENCE DIRECTORATE</span><span>DO NOT DUPLICATE // DO NOT DISTRIBUTE</span><span id="footer-time">SESSION ACTIVE</span></footer>
+        </div>
+      </div>
+    </section>
+
+    <section id="reveal-screen" class="screen hidden reveal-screen">
+      <div class="reveal-noise"></div>
+      <div class="reveal-content">
+        <p class="classification">FINAL CLASSIFICATION // DECLASSIFIED BY AUTHORITY</p>
+        <div class="big-stamp">CASE<br> CLOSED</div>
+        <p class="eyebrow">SUBJECT: SHAHRAD // STATUS: LEGENDARY</p>
+        <h1>HAPPY BELATED<br><em>BIRTHDAY.</em></h1>
+        <div class="reveal-rule"></div>
+        <p class="reveal-message">Somewhere between the missions, the chaos, the late-night conversations and all the ridiculous things we've done, you became one of the most important people in my life.</p>
+        <p class="reveal-message">I may be a day late or more. Apparently even classified important operations can't defeat my work schedule. But I wasn't going to let your birthday pass without making something for you.</p>
+        <p class="reveal-message">Thank you for being my friend, my brother in questionable decisions, and one of the people who make life a lot less boring. I hope this next year brings you everything you're working for, and a few things you haven't even imagined yet.</p>
+        <p class="signature">FROM YOUR FRIEND,<br><strong>ARTIN</strong></p>
+        <button id="close-case" class="primary-btn">CLOSE CASE <span>↗</span></button>
+        <p class="tiny-note">THIS MESSAGE WILL self-destruct. JUST KIDDING. MAYBE NOT. SAVE IT.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
